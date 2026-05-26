@@ -4,37 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>NGF – Prova-på Registrering</title>
- 
+  <title>NGF – Prova-på</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
- 
+
   <style>
+    /* ── TOKENS ── */
     :root {
-      --primary:        #1B3D6E;
-      --primary-hover:  #2a5ba8;
-      --accent:         #E8495A;
-      --success:        #2a7d52;
-      --success-bg:     #d8f0e6;
-      --error:          #c0392b;
-      --error-bg:       #fde8e7;
-      --warning-bg:     #fff4e5;
-      --warning-text:   #9a4f00;
-      --bg:             #eef2f8;
-      --card:           #ffffff;
-      --text:           #1a2333;
-      --muted:          #6b7a8d;
-      --border:         #cdd6e8;
-      --border-focus:   #2a5ba8;
-      --radius:         14px;
-      --radius-sm:      9px;
+      --primary:      #1B3D6E;   /* overridden per activity */
+      --primary-h:    #2a5ba8;
+      --success:      #2a7d52;
+      --success-bg:   #d8f0e6;
+      --error:        #c0392b;
+      --error-bg:     #fde8e7;
+      --warn-bg:      #fff4e5;
+      --warn-text:    #9a4f00;
+      --bg:           #eef2f8;
+      --card:         #ffffff;
+      --text:         #1a2333;
+      --muted:        #6b7a8d;
+      --border:       #cdd6e8;
+      --radius:       14px;
+      --radius-sm:    9px;
     }
- 
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
     body {
-      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      font-family: 'Nunito', system-ui, sans-serif;
       background: var(--bg);
       min-height: 100vh;
       display: flex;
@@ -42,18 +41,10 @@
       align-items: center;
       justify-content: center;
       padding: 1.25rem 1rem 2rem;
-      background-image:
-        radial-gradient(ellipse at 15% 60%, rgba(27,61,110,0.09) 0%, transparent 55%),
-        radial-gradient(ellipse at 85% 15%, rgba(232,73,90,0.07) 0%, transparent 50%);
     }
- 
-    .lang-bar {
-      position: fixed;
-      top: 0.9rem;
-      right: 0.9rem;
-      z-index: 20;
-    }
- 
+
+    /* ── LANG TOGGLE ── */
+    .lang-bar { position: fixed; top: 0.9rem; right: 0.9rem; z-index: 20; }
     .lang-btn {
       background: var(--card);
       border: 2px solid var(--border);
@@ -67,71 +58,66 @@
       display: flex;
       align-items: center;
       gap: 0.35rem;
-      transition: background 0.18s, border-color 0.18s, color 0.18s;
       box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
     }
-    .lang-btn:hover, .lang-btn:focus-visible {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      outline: none;
-    }
- 
+    .lang-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* ── CARD ── */
     .card {
       background: var(--card);
       border-radius: var(--radius);
-      box-shadow: 0 6px 32px rgba(27,61,110,0.13), 0 1px 4px rgba(0,0,0,0.05);
-      padding: 2rem 1.85rem 1.85rem;
+      /* Activity colour stripe at top — the admin visual cue */
+      border-top: 5px solid var(--primary);
+      box-shadow: 0 6px 32px rgba(27,61,110,0.12), 0 1px 4px rgba(0,0,0,0.05);
+      padding: 1.75rem 1.85rem 1.75rem;
       width: 100%;
-      max-width: 430px;
+      max-width: 400px;
     }
- 
-    .logo-wrap { text-align: center; margin-bottom: 1.4rem; }
-    .logo-img  { max-height: 90px; max-width: 220px; object-fit: contain; }
+
+    /* ── LOGO ── */
+    .logo-wrap { text-align: center; margin-bottom: 1.25rem; }
+    .logo-img  { max-height: 80px; max-width: 200px; object-fit: contain; }
     .logo-circle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 82px; height: 82px;
+      width: 72px; height: 72px;
       border-radius: 50%;
       background: var(--primary);
       color: #fff;
-      font-size: 1.55rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      box-shadow: 0 4px 16px rgba(27,61,110,0.25);
     }
- 
+
+    /* ── HEADINGS ── */
     .heading {
       color: var(--primary);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       text-align: center;
       line-height: 1.2;
-      margin-bottom: 0.35rem;
+      margin-bottom: 1.5rem;
     }
-    .subheading {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.875rem;
-      line-height: 1.5;
-      margin-bottom: 1.75rem;
-    }
- 
-    .field { margin-bottom: 1.2rem; }
+
+    /* ── FIELDS ── */
+    .field { margin-bottom: 1rem; }
+
     .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
       display: flex;
       align-items: baseline;
-      gap: 0.4rem;
-      margin-bottom: 0.4rem;
+      gap: 0.35rem;
+      margin-bottom: 0.35rem;
     }
-    .field-label span       { font-size: 0.875rem; font-weight: 700; color: var(--text); }
-    .field-label .opt-tag   { font-size: 0.75rem;  font-weight: 400; color: var(--muted); }
- 
+    .opt { font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+
     input[type="text"],
     input[type="email"] {
       width: 100%;
-      padding: 0.72rem 0.95rem;
+      padding: 0.68rem 0.9rem;
       border: 2px solid var(--border);
       border-radius: var(--radius-sm);
       font-family: inherit;
@@ -142,54 +128,61 @@
       outline: none;
       -webkit-appearance: none;
     }
-    input:focus          { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(42,91,168,0.16); }
-    input.is-valid       { border-color: var(--success); }
-    input.is-invalid     { border-color: var(--error); }
-    input.is-warning     { border-color: #e0a000; }
- 
-    .field-hint    { font-size: 0.77rem; color: var(--muted); margin-top: 0.3rem; }
-    .field-error   { font-size: 0.78rem; color: var(--error);   font-weight: 700; margin-top: 0.3rem; display: none; }
-    .field-ok      { font-size: 0.78rem; color: var(--success); font-weight: 700; margin-top: 0.3rem; display: none; }
-    .field-warning { font-size: 0.78rem; color: #9a6000;        font-weight: 700; margin-top: 0.3rem; display: none; }
-    .field-error.show, .field-ok.show, .field-warning.show { display: block; }
- 
-    /* Typo suggestion link */
-    .suggest-link {
-      color: var(--primary);
-      cursor: pointer;
-      text-decoration: underline;
-      font-weight: 800;
+    input:focus    { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+    input.is-valid { border-color: var(--success); }
+    input.is-invalid  { border-color: var(--error); }
+    input.is-warning  { border-color: #d4900a; }
+
+    /* Messages — hidden by default, shown only on error/ok */
+    .msg {
+      font-size: 0.77rem;
+      font-weight: 700;
+      margin-top: 0.28rem;
+      display: none;
     }
- 
+    .msg.show   { display: block; }
+    .msg.error  { color: var(--error); }
+    .msg.ok     { color: var(--success); }
+    .msg.warn   { color: #8a5c00; }
+
+    .suggest-link { color: var(--primary); cursor: pointer; text-decoration: underline; font-weight: 800; }
+
     .age-badge {
       display: inline-block;
-      margin-top: 0.45rem;
-      padding: 0.22rem 0.7rem;
+      margin-top: 0.35rem;
+      padding: 0.2rem 0.65rem;
       border-radius: 20px;
-      font-size: 0.77rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
     .age-badge.ok  { background: var(--success-bg); color: var(--success); }
     .age-badge.bad { background: var(--error-bg);   color: var(--error); }
- 
+
+    /* ── CONSENT ── */
     .consent-row {
       display: flex;
-      gap: 0.65rem;
+      gap: 0.6rem;
       align-items: flex-start;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
     .consent-row input[type="checkbox"] {
-      width: 17px; height: 17px;
+      width: 16px; height: 16px;
       margin-top: 2px;
       flex-shrink: 0;
       accent-color: var(--primary);
       cursor: pointer;
     }
-    .consent-row label { font-size: 0.8rem; color: var(--muted); line-height: 1.55; cursor: pointer; }
- 
+    .consent-row label {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    /* ── SUBMIT ── */
     .submit-btn {
       width: 100%;
-      padding: 0.88rem;
+      padding: 0.85rem;
       background: var(--primary);
       color: #fff;
       border: none;
@@ -197,555 +190,519 @@
       font-family: inherit;
       font-size: 1rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
       cursor: pointer;
-      transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
-      box-shadow: 0 3px 12px rgba(27,61,110,0.25);
+      transition: background 0.18s, transform 0.1s;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.18);
     }
-    .submit-btn:hover:not(:disabled) { background: var(--primary-hover); box-shadow: 0 5px 16px rgba(27,61,110,0.3); }
-    .submit-btn:active:not(:disabled) { transform: scale(0.98); }
+    .submit-btn:hover:not(:disabled)   { background: var(--primary-h); }
+    .submit-btn:active:not(:disabled)  { transform: scale(0.98); }
     .submit-btn:disabled { background: #a8b8cf; box-shadow: none; cursor: not-allowed; }
- 
+
     .net-error {
-      background: var(--warning-bg);
+      background: var(--warn-bg);
       border: 1.5px solid #ffd8a8;
       border-radius: var(--radius-sm);
-      padding: 0.7rem 0.9rem;
-      font-size: 0.8rem;
-      color: var(--warning-text);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.79rem;
+      color: var(--warn-text);
       font-weight: 600;
-      margin-top: 0.8rem;
+      margin-top: 0.75rem;
       display: none;
     }
     .net-error.show { display: block; }
- 
+
+    /* ── SUCCESS ── */
     .success-screen { display: none; text-align: center; padding: 0.5rem 0; }
     .success-screen.show { display: block; }
+
     .tick-circle {
-      width: 76px; height: 76px;
+      width: 72px; height: 72px;
       border-radius: 50%;
       background: var(--success-bg);
       color: var(--success);
-      font-size: 2.1rem;
+      font-size: 2rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 1.25rem;
+      margin: 0 auto 1.1rem;
     }
-    .success-title { color: var(--success); font-size: 1.45rem; font-weight: 800; margin-bottom: 0.6rem; }
-    .success-body  { color: var(--muted);   font-size: 0.9rem;  line-height: 1.65; margin-bottom: 1.6rem; }
+    .success-title { color: var(--success); font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .success-body  { color: var(--muted);   font-size: 0.88rem; line-height: 1.65; margin-bottom: 1.25rem; }
+
+    /* Countdown bar */
+    .countdown-wrap {
+      margin-bottom: 1.1rem;
+    }
+    .countdown-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .countdown-bar-bg {
+      height: 4px;
+      background: #e0e8f0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .countdown-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 100%;
+      transition: width 1s linear;
+      border-radius: 2px;
+    }
+
     .reset-btn {
       background: transparent;
       border: 2px solid var(--primary);
       color: var(--primary);
       border-radius: var(--radius-sm);
-      padding: 0.6rem 1.6rem;
+      padding: 0.55rem 1.5rem;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.18s, color 0.18s;
     }
     .reset-btn:hover { background: var(--primary); color: #fff; }
- 
+
+    /* ── SPINNER ── */
     .spinner {
       display: inline-block;
-      width: 17px; height: 17px;
+      width: 16px; height: 16px;
       border: 2.5px solid rgba(255,255,255,0.35);
       border-top-color: #fff;
       border-radius: 50%;
       animation: spin 0.55s linear infinite;
       vertical-align: middle;
-      margin-right: 0.45rem;
+      margin-right: 0.4rem;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
- 
+
     @media (max-width: 480px) {
-      .card    { padding: 1.6rem 1.25rem 1.5rem; }
-      .heading { font-size: 1.3rem; }
+      .card    { padding: 1.5rem 1.2rem; }
+      .heading { font-size: 1.25rem; }
     }
   </style>
 </head>
 <body>
- 
+
 <div class="lang-bar">
-  <button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-label="Switch language">
+  <button class="lang-btn" onclick="toggleLang()" aria-label="Switch language">
     <span id="langFlag">🇬🇧</span>
     <span id="langLabel">English</span>
   </button>
 </div>
- 
+
 <div class="card">
- 
+
   <!--
-    LOGO: Replace the logo-circle div below with your actual logo:
+    LOGO: swap the logo-circle for your real logo:
     <img src="ngf-logo.png" alt="Nynäshamns GF" class="logo-img">
   -->
   <div class="logo-wrap">
     <div class="logo-circle">NGF</div>
   </div>
- 
+
+  <!-- FORM -->
   <div id="formScreen">
-    <h1 class="heading"    data-i18n="title">Välkommen till Nynäshamns GF!</h1>
-    <p  class="subheading" data-i18n="subtitle">Registrera dig för att delta i dagens prova-på</p>
- 
+    <h1 class="heading" data-i18n="title">Välkommen till Nynäshamns GF!</h1>
+
     <!-- Personnummer -->
     <div class="field">
-      <div class="field-label">
-        <span data-i18n="ssnLabel">Personnummer</span>
-      </div>
+      <div class="field-label"><span data-i18n="ssnLabel">Personnummer</span></div>
       <input
-        type="text"
-        id="ssnInput"
+        type="text" id="ssnInput"
         inputmode="numeric"
         placeholder="YYYYMMDD-XXXX"
         maxlength="13"
-        autocomplete="off"
-        spellcheck="false"
+        autocomplete="off" spellcheck="false"
         oninput="onSsnInput(this)"
         onblur="validateSsn(true)"
-        aria-describedby="ssnHint ssnError ssnOk"
       >
-      <p class="field-hint"  id="ssnHint"  data-i18n="ssnHint">Ange ditt personnummer i formatet YYYYMMDD-XXXX</p>
-      <p class="field-error" id="ssnError" role="alert"></p>
-      <p class="field-ok"    id="ssnOk"></p>
+      <p class="msg error" id="ssnError" role="alert"></p>
+      <p class="msg ok"    id="ssnOk"></p>
       <div id="ageBadge"></div>
     </div>
- 
-    <!-- Email (optional) -->
+
+    <!-- Email -->
     <div class="field">
       <div class="field-label">
-        <span data-i18n="emailLabel">E-postadress</span>
-        <span class="opt-tag" data-i18n="optional">(valfri)</span>
+        <span data-i18n="emailLabel">E-post</span>
+        <span class="opt" data-i18n="optional">(valfri)</span>
       </div>
       <input
-        type="email"
-        id="emailInput"
+        type="email" id="emailInput"
         placeholder="namn@exempel.se"
         autocomplete="email"
         oninput="onEmailInput(this)"
         onblur="validateEmail(true)"
-        aria-describedby="emailHint emailError emailOk emailWarn"
       >
-      <p class="field-hint"    id="emailHint"  data-i18n="emailHint">Om du skriver i din e-post får du meddelanden om fler prova-på tillfällen och terminsstarter</p>
-      <p class="field-error"   id="emailError" role="alert"></p>
-      <p class="field-ok"      id="emailOk"></p>
-      <p class="field-warning" id="emailWarn"  role="alert"></p>
+      <p class="msg error" id="emailError" role="alert"></p>
+      <p class="msg ok"    id="emailOk"></p>
+      <p class="msg warn"  id="emailWarn"  role="alert"></p>
     </div>
- 
+
     <!-- Consent -->
     <div class="consent-row">
       <input type="checkbox" id="consentBox" onchange="refreshSubmitBtn()">
       <label for="consentBox" data-i18n="consent">
-        Jag godkänner att föreningen behandlar mina personuppgifter för registrering av försäkringsändamål under detta tillfälle och information om framtida träningsmöjligheter.
+        Jag samtycker till att föreningen behandlar mina uppgifter för försäkring och information om träning.
       </label>
     </div>
- 
+
     <button class="submit-btn" id="submitBtn" onclick="submitForm()" disabled>
       <span id="submitLabel" data-i18n="submitText">Registrera mig</span>
     </button>
- 
-    <p class="net-error" id="netError" data-i18n="netError" role="alert">
+
+    <p class="net-error" id="netError" role="alert" data-i18n="netError">
       Något gick fel. Kontrollera anslutningen och försök igen.
     </p>
   </div>
- 
+
+  <!-- SUCCESS -->
   <div class="success-screen" id="successScreen" aria-live="polite">
     <div class="tick-circle" aria-hidden="true">✓</div>
     <h2 class="success-title" data-i18n="successTitle">Du är registrerad!</h2>
     <p  class="success-body"  id="successBody"></p>
-    <button class="reset-btn" onclick="resetForm()" data-i18n="resetBtn">Ny registrering</button>
+    <div class="countdown-wrap">
+      <p class="countdown-label" id="countdownLabel"></p>
+      <div class="countdown-bar-bg">
+        <div class="countdown-bar" id="countdownBar"></div>
+      </div>
+    </div>
+    <button class="reset-btn" onclick="doReset()" data-i18n="resetBtn">Ny registrering</button>
   </div>
- 
+
 </div>
 
 <script>
+  /* ── CONFIG ─────────────────────────────────────────────────────────────── */
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytTwPCs0EDjyGCgVIj-KXBKNdtOQULDAUam9qMJvUe8Ps90ARVRjjuT0O3soXqIe2Syg/exec';
-  const SECRET_TOKEN    = 'f9e17666df076750266996412c723393';   // e.g. a long random string
+  const SECRET_TOKEN    = 'f9e17666df076750266996412c723393';
+
+  /* ── ACTIVITIES ─────────────────────────────────────────────────────────── *
+   * Accessed via URL param ?a=gympa (etc.)
+   * Colour changes the card top-border + logo + button — visible to admins,
+   * invisible as a label to participants.
+   * Spreadsheet column records the key so data is filterable.
+   * ────────────────────────────────────────────────────────────────────────── */
+  const ACTIVITIES = {
+    gympa:   { primary: '#9b2335', hover: '#7a1a28' }, // crimson
+    parkour: { primary: '#b86010', hover: '#8f4a0a' }, // burnt orange
+    trupp:   { primary: '#1a6b4a', hover: '#145438' }, // forest green
+    senior:  { primary: '#5a3580', hover: '#472966' }, // purple
+    para:    { primary: '#0a6880', hover: '#085468' }, // ocean teal
+  };
+
+  const activityKey = (new URLSearchParams(location.search).get('a') || '').toLowerCase();
+  const activity    = ACTIVITIES[activityKey] || null;
+
+  /* Apply colour theme immediately (before fonts load) */
+  if (activity) {
+    const r = document.documentElement.style;
+    r.setProperty('--primary',   activity.primary);
+    r.setProperty('--primary-h', activity.hover);
+  }
 
 
-  /* ── EMAIL VERIFICATION DATA ───────────────────────────────────────────── */
- 
-  // Known disposable / throwaway email services — rejected outright.
-  const DISPOSABLE_DOMAINS = new Set([
+  /* ── DISPOSABLE EMAIL DOMAINS ────────────────────────────────────────────── */
+  const DISPOSABLE = new Set([
     'mailinator.com','guerrillamail.com','guerrillamail.net','guerrillamail.org',
     'tempmail.com','throwam.com','sharklasers.com','spam4.me','trashmail.com',
     'trashmail.at','trashmail.net','yopmail.com','yopmail.fr','10minutemail.com',
     '10minutemail.net','dispostable.com','fakeinbox.com','maildrop.cc',
-    'getairmail.com','mailnull.com','spamgourmet.com','spamgourmet.net',
-    'discard.email','mailnesia.com','tempr.email','tempm.com','tempinbox.com',
-    'throwaway.email','getnada.com','spamex.com','mintemail.com',
-    'mytemp.email','spamspot.com','spamfree24.org','mt2015.com',
+    'getairmail.com','mailnull.com','spamgourmet.com','discard.email',
+    'mailnesia.com','tempr.email','tempm.com','throwaway.email','getnada.com',
   ]);
- 
-  // Common domain typos → suggested correction.
-  const DOMAIN_TYPOS = {
-    // Gmail
+
+  /* Common domain typos → correction */
+  const TYPOS = {
     'gmai.com':'gmail.com','gmial.com':'gmail.com','gmali.com':'gmail.com',
     'gnail.com':'gmail.com','gamil.com':'gmail.com','gmail.co':'gmail.com',
-    'gmail.cm':'gmail.com','gmail.con':'gmail.com','gmail.cpm':'gmail.com',
-    'gmaill.com':'gmail.com','gmaiil.com':'gmail.com',
-    // Hotmail
+    'gmail.con':'gmail.com','gmaill.com':'gmail.com',
     'hotmal.com':'hotmail.com','hotmial.com':'hotmail.com','hotmail.co':'hotmail.com',
-    'hotmail.cm':'hotmail.com','htomail.com':'hotmail.com','hotmai.com':'hotmail.com',
-    'hotmail.con':'hotmail.com','hotmali.com':'hotmail.com',
-    // Outlook
+    'htomail.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.con':'hotmail.com',
     'outlok.com':'outlook.com','outook.com':'outlook.com','outlook.co':'outlook.com',
-    'outllok.com':'outlook.com','otlook.com':'outlook.com','outlook.con':'outlook.com',
-    // Yahoo
+    'otlook.com':'outlook.com','outlook.con':'outlook.com',
     'yahooo.com':'yahoo.com','yaho.com':'yahoo.com','yahoo.co':'yahoo.com',
-    'yahoo.cm':'yahoo.com','yhoo.com':'yahoo.com','yahoo.con':'yahoo.com',
-    // iCloud
-    'iclod.com':'icloud.com','icloud.co':'icloud.com','icloud.cm':'icloud.com',
-    'icoud.com':'icloud.com',
-    // Live / MSN
-    'live.co':'live.com','live.cm':'live.com','msn.co':'msn.com',
-    // Swedish providers
-    'telia.se':'telia.com','teliasonera.se':'telia.com',
-    'comhem.se':'comhem.se', // intentional no-op, already correct
+    'yhoo.com':'yahoo.com','yahoo.con':'yahoo.com',
+    'iclod.com':'icloud.com','icloud.co':'icloud.com','icoud.com':'icloud.com',
+    'live.co':'live.com','msn.co':'msn.com',
   };
- 
- 
-  /* ── TRANSLATIONS ──────────────────────────────────────────────────────── */
+
+
+  /* ── TRANSLATIONS ────────────────────────────────────────────────────────── */
   const T = {
     sv: {
       title:        'Välkommen till Nynäshamns GF!',
-      subtitle:     'Registrera dig för att delta i dagens prova-på',
       ssnLabel:     'Personnummer',
-      ssnHint:      'Ange ditt personnummer i formatet YYYYMMDD-XXXX',
+      emailLabel:   'E-post',
       optional:     '(valfri)',
-      emailLabel:   'E-postadress',
-      emailHint:    'Om du skriver i din e-post får du meddelanden om fler prova-på tillfällen och terminsstarter',
-      consent:      'Jag godkänner att föreningen behandlar mina personuppgifter för registrering av försäkringsändamål under detta tillfälle och information om framtida träningsmöjligheter.',
+      consent:      'Jag samtycker till att föreningen behandlar mina uppgifter för försäkring och information om träning.',
       submitText:   'Registrera mig',
       sending:      'Skickar…',
       successTitle: 'Du är registrerad!',
-      successBody:  'Välkommen till Nynäshamns GF:s prova-på!\nDu är nu försäkrad under hela dagens pass.\nHa det jättekul! 🤸',
+      successBody:  'Du är nu försäkrad under hela dagens pass.\nVälkommen – ha det jättekul! 🤸',
       resetBtn:     'Ny registrering',
       netError:     'Något gick fel. Kontrollera anslutningen och försök igen.',
-      langLabel:    'English',
-      langFlag:     '🇬🇧',
+      countdown:    (n) => `Återgår till formuläret om ${n} sekunder`,
+      langLabel:    'English', langFlag: '🇬🇧',
       errRequired:  'Personnummer är obligatoriskt.',
-      errFormat:    'Ogiltigt format. Använd YYYYMMDD-XXXX (12 siffror + bindestreck).',
-      errDate:      'Datumdelen i personnumret är ogiltigt.',
+      errFormat:    'Ogiltigt format. Använd YYYYMMDD-XXXX.',
+      errDate:      'Datumet i personnumret är ogiltigt.',
       errLuhn:      'Personnumret är ogiltigt – kontrollsiffran stämmer inte.',
-      errAdult:     (age) => `Deltagaren är ${age} år – måste vara under 18 år för att delta.`,
+      errAdult:     (a) => `${a} år – deltagaren måste vara under 18 år.`,
       ssnOk:        '✓ Personnummer godkänt',
-      ageBadgeOk:   (age) => `Ålder: ${age} år ✓`,
-      ageBadgeBad:  (age) => `Ålder: ${age} år – måste vara under 18`,
-      errEmail:     'Ange en giltig e-postadress.',
-      errDisposable:'Engångsadresser accepteras inte. Ange en riktig e-postadress.',
-      warnTypo:     (bad, good) => `Menade du <span class="suggest-link" onclick="fixEmail('${good}')">${good}</span> istället för ${bad}?`,
-      emailOk:      '✓ E-postadress ser korrekt ut',
+      ageBadgeOk:   (a) => `${a} år ✓`,
+      ageBadgeBad:  (a) => `${a} år – måste vara under 18`,
+      errEmail:     'Ogiltig e-postadress.',
+      errDisposable:'Engångsadresser accepteras inte.',
+      warnTypo:     (bad, good) => `Menade du <span class="suggest-link" onclick="fixEmail('${good}')">${good}</span>?`,
+      emailOk:      '✓ E-postadress ser ut att stämma',
     },
     en: {
       title:        'Welcome to Nynäshamns GF!',
-      subtitle:     'Register to take part in today\'s taster session',
       ssnLabel:     'Personal identity number',
-      ssnHint:      'Enter your Swedish personal identity number in the format YYYYMMDD-XXXX',
+      emailLabel:   'Email',
       optional:     '(optional)',
-      emailLabel:   'Email address',
-      emailHint:    'If you provide your email address we\'ll let you know about future taster sessions and term starts',
-      consent:      'I consent to the club processing my personal data for insurance registration purposes during this session and for information about future training opportunities.',
+      consent:      'I consent to the club processing my personal data for insurance and training information purposes.',
       submitText:   'Register',
       sending:      'Sending…',
-      successTitle: 'You\'re registered!',
-      successBody:  'Welcome to Nynäshamns GF\'s taster session!\nYou are now covered by insurance for the full duration of today\'s session.\nEnjoy every moment! 🤸',
+      successTitle: "You're registered!",
+      successBody:  "You're now covered by insurance for today's full session.\nWelcome — enjoy every moment! 🤸",
       resetBtn:     'New registration',
       netError:     'Something went wrong. Please check your connection and try again.',
-      langLabel:    'Svenska',
-      langFlag:     '🇸🇪',
+      countdown:    (n) => `Returning to the form in ${n} seconds`,
+      langLabel:    'Svenska', langFlag: '🇸🇪',
       errRequired:  'Personal identity number is required.',
-      errFormat:    'Invalid format. Please use YYYYMMDD-XXXX (12 digits plus a hyphen).',
-      errDate:      'The date portion of the identity number is not valid.',
-      errLuhn:      'Invalid identity number — the check digit does not match.',
-      errAdult:     (age) => `The participant is ${age} years old and must be under 18 to take part.`,
+      errFormat:    'Invalid format. Please use YYYYMMDD-XXXX.',
+      errDate:      'The date in the identity number is not valid.',
+      errLuhn:      'Invalid identity number — check digit does not match.',
+      errAdult:     (a) => `${a} years old — participant must be under 18.`,
       ssnOk:        '✓ Identity number accepted',
-      ageBadgeOk:   (age) => `Age: ${age} ✓`,
-      ageBadgeBad:  (age) => `Age: ${age} — must be under 18`,
-      errEmail:     'Please enter a valid email address.',
-      errDisposable:'Disposable email addresses are not accepted. Please use a real address.',
-      warnTypo:     (bad, good) => `Did you mean <span class="suggest-link" onclick="fixEmail('${good}')">${good}</span> instead of ${bad}?`,
+      ageBadgeOk:   (a) => `Age: ${a} ✓`,
+      ageBadgeBad:  (a) => `Age: ${a} — must be under 18`,
+      errEmail:     'Invalid email address.',
+      errDisposable:'Disposable email addresses are not accepted.',
+      warnTypo:     (bad, good) => `Did you mean <span class="suggest-link" onclick="fixEmail('${good}')">${good}</span>?`,
       emailOk:      '✓ Email address looks correct',
     }
   };
- 
- 
-  /* ── STATE ─────────────────────────────────────────────────────────────── */
+
+
+  /* ── STATE ───────────────────────────────────────────────────────────────── */
   let lang     = 'sv';
   let ssnValid = false;
   let ssnAge   = null;
-  let emailOk  = true; // true by default (field is optional)
- 
- 
-  /* ── LANGUAGE ──────────────────────────────────────────────────────────── */
+  let emailOk  = true;
+  let cdTimer  = null;
+
+
+  /* ── LANGUAGE ────────────────────────────────────────────────────────────── */
   function toggleLang() {
     lang = lang === 'sv' ? 'en' : 'sv';
     applyLang();
     if (document.getElementById('ssnInput').value)   validateSsn(true);
     if (document.getElementById('emailInput').value) validateEmail(true);
   }
- 
+
   function applyLang() {
     document.documentElement.lang = lang;
     const s = T[lang];
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (typeof s[key] === 'string') el.textContent = s[key];
+      const k = el.getAttribute('data-i18n');
+      if (typeof s[k] === 'string') el.textContent = s[k];
     });
-    document.getElementById('successBody').innerHTML = s.successBody.replace(/\n/g, '<br>');
+    document.getElementById('successBody').innerHTML = T[lang].successBody.replace(/\n/g,'<br>');
     document.getElementById('langFlag').textContent  = s.langFlag;
     document.getElementById('langLabel').textContent = s.langLabel;
   }
- 
- 
-  /* ── PERSONNUMMER ──────────────────────────────────────────────────────── */
+
+
+  /* ── PERSONNUMMER ────────────────────────────────────────────────────────── */
   function parsePnr(raw) {
-    const s = raw.replace(/\s/g, '');
+    const s = raw.replace(/\s/g,'');
     let fullYear, month, day, suffix;
- 
-    if      (/^\d{8}-\d{4}$/.test(s)) { fullYear=+s.slice(0,4); month=+s.slice(4,6); day=+s.slice(6,8); suffix=s.slice(9,13); }
-    else if (/^\d{12}$/.test(s))       { fullYear=+s.slice(0,4); month=+s.slice(4,6); day=+s.slice(6,8); suffix=s.slice(8,12); }
-    else if (/^\d{6}-\d{4}$/.test(s)) {
-      const yy=+s.slice(0,2), cy=new Date().getFullYear()%100;
-      fullYear=yy<=cy?2000+yy:1900+yy; month=+s.slice(2,4); day=+s.slice(4,6); suffix=s.slice(7,11);
-    }
-    else if (/^\d{10}$/.test(s)) {
-      const yy=+s.slice(0,2), cy=new Date().getFullYear()%100;
-      fullYear=yy<=cy?2000+yy:1900+yy; month=+s.slice(2,4); day=+s.slice(4,6); suffix=s.slice(6,10);
-    }
+    if      (/^\d{8}-\d{4}$/.test(s)) { fullYear=+s.slice(0,4); month=+s.slice(4,6); day=+s.slice(6,8); suffix=s.slice(9); }
+    else if (/^\d{12}$/.test(s))       { fullYear=+s.slice(0,4); month=+s.slice(4,6); day=+s.slice(6,8); suffix=s.slice(8); }
+    else if (/^\d{6}-\d{4}$/.test(s)) { const yy=+s.slice(0,2),cy=new Date().getFullYear()%100; fullYear=yy<=cy?2000+yy:1900+yy; month=+s.slice(2,4); day=+s.slice(4,6); suffix=s.slice(7); }
+    else if (/^\d{10}$/.test(s))       { const yy=+s.slice(0,2),cy=new Date().getFullYear()%100; fullYear=yy<=cy?2000+yy:1900+yy; month=+s.slice(2,4); day=+s.slice(4,6); suffix=s.slice(6); }
     else return null;
- 
     return { fullYear, month, day, suffix };
   }
- 
+
   function luhn(ten) {
-    const d = ten.split('').map(Number);
-    let sum = 0;
-    for (let i = 0; i < 9; i++) { let v = d[i]*(i%2===0?2:1); if(v>9)v-=9; sum+=v; }
-    return (10-(sum%10))%10 === d[9];
+    const d=ten.split('').map(Number); let sum=0;
+    for(let i=0;i<9;i++){let v=d[i]*(i%2===0?2:1);if(v>9)v-=9;sum+=v;}
+    return (10-sum%10)%10===d[9];
   }
- 
+
   function checkPnr(raw) {
-    const s = T[lang];
-    if (!raw || !raw.trim()) return { ok:false, msg:s.errRequired };
-    const p = parsePnr(raw);
-    if (!p) return { ok:false, msg:s.errFormat };
-    const d = new Date(p.fullYear, p.month-1, p.day);
-    if (d.getFullYear()!==p.fullYear || d.getMonth()!==p.month-1 || d.getDate()!==p.day)
-      return { ok:false, msg:s.errDate };
-    const yy=String(p.fullYear).slice(-2).padStart(2,'0');
-    const mm=String(p.month).padStart(2,'0');
-    const dd=String(p.day).padStart(2,'0');
-    if (!luhn(yy+mm+dd+p.suffix)) return { ok:false, msg:s.errLuhn };
-    const today=new Date();
-    let age=today.getFullYear()-p.fullYear;
+    const s=T[lang];
+    if(!raw||!raw.trim()) return {ok:false,msg:s.errRequired};
+    const p=parsePnr(raw);
+    if(!p) return {ok:false,msg:s.errFormat};
+    const d=new Date(p.fullYear,p.month-1,p.day);
+    if(d.getFullYear()!==p.fullYear||d.getMonth()!==p.month-1||d.getDate()!==p.day) return {ok:false,msg:s.errDate};
+    const yy=String(p.fullYear).slice(-2).padStart(2,'0'), mm=String(p.month).padStart(2,'0'), dd=String(p.day).padStart(2,'0');
+    if(!luhn(yy+mm+dd+p.suffix)) return {ok:false,msg:s.errLuhn};
+    const today=new Date(); let age=today.getFullYear()-p.fullYear;
     if(today.getMonth()+1<p.month||(today.getMonth()+1===p.month&&today.getDate()<p.day)) age--;
-    if(age>=18) return { ok:false, msg:s.errAdult(age), age, ageError:true };
-    return { ok:true, age, birthDate:`${p.fullYear}-${mm}-${dd}` };
+    if(age>=18) return {ok:false,msg:s.errAdult(age),age,ageError:true};
+    return {ok:true,age};
   }
- 
+
   function onSsnInput(el) {
-    let v = el.value.replace(/[^\d-]/g, '');
-    const digits = v.replace(/-/g,'');
-    if (digits.length>=9 && !v.includes('-')) v = digits.slice(0,8)+'-'+digits.slice(8);
-    if (v.replace(/-/g,'').length>12) v = v.slice(0,-1);
-    el.value = v;
+    let v=el.value.replace(/[^\d-]/g,'');
+    const digits=v.replace(/-/g,'');
+    if(digits.length>=9&&!v.includes('-')) v=digits.slice(0,8)+'-'+digits.slice(8);
+    if(v.replace(/-/g,'').length>12) v=v.slice(0,-1);
+    el.value=v;
     el.classList.remove('is-valid','is-invalid');
     hide('ssnError'); hide('ssnOk');
     document.getElementById('ageBadge').innerHTML='';
     ssnValid=false; ssnAge=null;
     refreshSubmitBtn();
   }
- 
+
   function validateSsn(show) {
     const el=document.getElementById('ssnInput'), res=checkPnr(el.value), s=T[lang];
     el.classList.remove('is-valid','is-invalid');
-    if (!res.ok) {
-      if (show) {
-        el.classList.add('is-invalid');
-        showMsg('ssnError', res.msg);
-        hide('ssnOk');
-        document.getElementById('ageBadge').innerHTML =
-          (res.ageError && res.age!=null)
-            ? `<span class="age-badge bad">${s.ageBadgeBad(res.age)}</span>` : '';
-      }
+    if(!res.ok) {
+      if(show){ el.classList.add('is-invalid'); showMsg('ssnError',res.msg,'error'); hide('ssnOk');
+        document.getElementById('ageBadge').innerHTML=(res.ageError&&res.age!=null)?`<span class="age-badge bad">${s.ageBadgeBad(res.age)}</span>`:''; }
       ssnValid=false; ssnAge=null;
     } else {
-      el.classList.add('is-valid');
-      hide('ssnError');
-      showMsg('ssnOk', s.ssnOk);
+      el.classList.add('is-valid'); hide('ssnError'); showMsg('ssnOk',s.ssnOk,'ok');
       document.getElementById('ageBadge').innerHTML=`<span class="age-badge ok">${s.ageBadgeOk(res.age)}</span>`;
       ssnValid=true; ssnAge=res.age;
     }
     refreshSubmitBtn();
   }
- 
- 
-  /* ── EMAIL VERIFICATION ────────────────────────────────────────────────── */
- 
-  /**
-   * Full email check. Returns:
-   *   { status: 'empty' | 'invalid' | 'disposable' | 'typo' | 'ok',
-   *     suggestion?: string }
-   */
+
+
+  /* ── EMAIL ───────────────────────────────────────────────────────────────── */
   function checkEmail(raw) {
-    const val = raw.trim();
-    if (!val) return { status: 'empty' };
- 
-    // Basic format check
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) return { status: 'invalid' };
- 
-    const domain = val.split('@')[1].toLowerCase();
- 
-    // Disposable domain check
-    if (DISPOSABLE_DOMAINS.has(domain)) return { status: 'disposable' };
- 
-    // Typo check
-    if (DOMAIN_TYPOS[domain] && DOMAIN_TYPOS[domain] !== domain) {
-      return { status: 'typo', suggestion: DOMAIN_TYPOS[domain] };
-    }
- 
-    return { status: 'ok' };
+    const val=raw.trim();
+    if(!val) return {status:'empty'};
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) return {status:'invalid'};
+    const domain=val.split('@')[1].toLowerCase();
+    if(DISPOSABLE.has(domain)) return {status:'disposable'};
+    if(TYPOS[domain]&&TYPOS[domain]!==domain) return {status:'typo',suggestion:TYPOS[domain]};
+    return {status:'ok'};
   }
- 
+
   function onEmailInput(el) {
     el.classList.remove('is-valid','is-invalid','is-warning');
     hide('emailError'); hide('emailOk'); hide('emailWarn');
-    emailOk = true; // reset; will be re-evaluated on blur
-    refreshSubmitBtn();
+    emailOk=true; refreshSubmitBtn();
   }
- 
+
   function validateEmail(show) {
-    const el  = document.getElementById('emailInput');
-    const res = checkEmail(el.value);
-    const s   = T[lang];
+    const el=document.getElementById('emailInput'), res=checkEmail(el.value), s=T[lang];
     el.classList.remove('is-valid','is-invalid','is-warning');
     hide('emailError'); hide('emailOk'); hide('emailWarn');
- 
-    switch (res.status) {
-      case 'empty':
-        emailOk = true; // optional field — blank is fine
-        break;
- 
-      case 'invalid':
-        if (show) { el.classList.add('is-invalid'); showMsg('emailError', s.errEmail); }
-        emailOk = false;
-        break;
- 
-      case 'disposable':
-        if (show) { el.classList.add('is-invalid'); showMsg('emailError', s.errDisposable); }
-        emailOk = false;
-        break;
- 
-      case 'typo': {
-        // Show a warning but still allow submission (user may have an unusual domain).
-        // Clicking the suggestion link calls fixEmail() to correct it.
-        const local = el.value.trim().split('@')[0];
-        const full  = local + '@' + res.suggestion;
-        if (show) {
-          el.classList.add('is-warning');
-          showHtml('emailWarn', s.warnTypo(el.value.trim().split('@')[1], res.suggestion));
-        }
-        emailOk = true; // warning only, not a hard block
-        break;
-      }
- 
-      case 'ok':
-        el.classList.add('is-valid');
-        if (show) showMsg('emailOk', s.emailOk);
-        emailOk = true;
-        break;
+    switch(res.status) {
+      case 'empty':     emailOk=true; break;
+      case 'invalid':   if(show){el.classList.add('is-invalid');showMsg('emailError',s.errEmail,'error');} emailOk=false; break;
+      case 'disposable':if(show){el.classList.add('is-invalid');showMsg('emailError',s.errDisposable,'error');} emailOk=false; break;
+      case 'typo':      if(show){el.classList.add('is-warning');showHtml('emailWarn',s.warnTypo(el.value.trim().split('@')[1],res.suggestion),'warn');} emailOk=true; break;
+      case 'ok':        el.classList.add('is-valid'); if(show)showMsg('emailOk',s.emailOk,'ok'); emailOk=true; break;
     }
- 
     refreshSubmitBtn();
   }
- 
-  /** Called when the user clicks a typo suggestion link. */
-  function fixEmail(correctDomain) {
-    const el    = document.getElementById('emailInput');
-    const local = el.value.trim().split('@')[0];
-    el.value    = local + '@' + correctDomain;
+
+  function fixEmail(domain) {
+    const el=document.getElementById('emailInput');
+    el.value=el.value.trim().split('@')[0]+'@'+domain;
     validateEmail(true);
   }
- 
- 
-  /* ── SUBMIT ────────────────────────────────────────────────────────────── */
+
+
+  /* ── SUBMIT ──────────────────────────────────────────────────────────────── */
   function refreshSubmitBtn() {
-    document.getElementById('submitBtn').disabled =
-      !(ssnValid && emailOk && document.getElementById('consentBox').checked);
+    document.getElementById('submitBtn').disabled=!(ssnValid&&emailOk&&document.getElementById('consentBox').checked);
   }
- 
+
   async function submitForm() {
-    validateSsn(true);
-    validateEmail(true);
-    if (!ssnValid || !emailOk) return;
- 
+    validateSsn(true); validateEmail(true);
+    if(!ssnValid||!emailOk) return;
     const btn=document.getElementById('submitBtn'), netEl=document.getElementById('netError'), s=T[lang];
     btn.disabled=true;
     btn.innerHTML=`<span class="spinner" aria-hidden="true"></span>${s.sending}`;
     netEl.classList.remove('show');
- 
-    const body = new URLSearchParams({
-      token: SECRET_TOKEN,
-      ssn:   document.getElementById('ssnInput').value.trim(),
-      email: document.getElementById('emailInput').value.trim(),
-      age:   String(ssnAge ?? ''),
+
+    const body=new URLSearchParams({
+      token:    SECRET_TOKEN,
+      ssn:      document.getElementById('ssnInput').value.trim(),
+      email:    document.getElementById('emailInput').value.trim(),
+      age:      String(ssnAge??''),
+      activity: activityKey||'',   // hidden — recorded in spreadsheet
       lang,
-      ts:    new Date().toISOString()
+      ts:       new Date().toISOString()
     });
- 
+
     try {
-      await fetch(APPS_SCRIPT_URL, { method:'POST', body });
+      await fetch(APPS_SCRIPT_URL,{method:'POST',body});
       showSuccess();
     } catch(_) {
-      netEl.textContent=s.netError;
-      netEl.classList.add('show');
+      netEl.textContent=s.netError; netEl.classList.add('show');
       btn.innerHTML=`<span data-i18n="submitText">${s.submitText}</span>`;
       btn.disabled=false;
     }
   }
- 
+
+
+  /* ── SUCCESS + COUNTDOWN ─────────────────────────────────────────────────── */
+  const COUNTDOWN_SECS = 10;
+
   function showSuccess() {
     document.getElementById('formScreen').style.display='none';
     document.getElementById('successScreen').classList.add('show');
     document.getElementById('successBody').innerHTML=T[lang].successBody.replace(/\n/g,'<br>');
+    startCountdown();
   }
- 
-  function resetForm() {
-    const s=T[lang];
-    ['ssnInput','emailInput'].forEach(id=>{
-      const el=document.getElementById(id);
-      el.value='';
-      el.classList.remove('is-valid','is-invalid','is-warning');
+
+  function startCountdown() {
+    let remaining = COUNTDOWN_SECS;
+    const labelEl = document.getElementById('countdownLabel');
+    const barEl   = document.getElementById('countdownBar');
+
+    labelEl.textContent = T[lang].countdown(remaining);
+    barEl.style.width   = '100%';
+
+    // Kick off the bar animation on next frame so the transition fires
+    requestAnimationFrame(() => {
+      barEl.style.width = '0%';
     });
-    document.getElementById('consentBox').checked=false;
-    ['ssnError','ssnOk','emailError','emailOk','emailWarn','netError'].forEach(hide);
-    document.getElementById('ageBadge').innerHTML='';
-    document.getElementById('submitBtn').innerHTML=`<span data-i18n="submitText">${s.submitText}</span>`;
-    ssnValid=false; ssnAge=null; emailOk=true;
-    refreshSubmitBtn();
-    document.getElementById('successScreen').classList.remove('show');
-    document.getElementById('formScreen').style.display='';
+
+    cdTimer = setInterval(() => {
+      remaining--;
+      labelEl.textContent = T[lang].countdown(remaining);
+      if(remaining <= 0) {
+        clearInterval(cdTimer);
+        doReset();
+      }
+    }, 1000);
   }
- 
- 
-  /* ── DOM HELPERS ───────────────────────────────────────────────────────── */
-  function showMsg(id, text) {
-    const el=document.getElementById(id);
-    el.textContent=text; el.classList.add('show');
+
+  function doReset() {
+    clearInterval(cdTimer);
+    // Reload preserves the ?a= param, so activity colour stays
+    window.location.reload();
   }
-  /** Use only for trusted internal strings (the typo suggestion). */
-  function showHtml(id, html) {
-    const el=document.getElementById(id);
-    el.innerHTML=html; el.classList.add('show');
-  }
-  function hide(id) { document.getElementById(id).classList.remove('show'); }
- 
- 
-  /* ── INIT ──────────────────────────────────────────────────────────────── */
+
+
+  /* ── HELPERS ─────────────────────────────────────────────────────────────── */
+  function showMsg(id,text,cls){ const el=document.getElementById(id); el.textContent=text; el.className=`msg ${cls} show`; }
+  function showHtml(id,html,cls){ const el=document.getElementById(id); el.innerHTML=html; el.className=`msg ${cls} show`; }
+  function hide(id){ const el=document.getElementById(id); el.className=el.className.replace(' show','').replace('show','').trim(); }
+
+
+  /* ── INIT ────────────────────────────────────────────────────────────────── */
   applyLang();
 </script>
- 
+
 </body>
 </html>
