@@ -11,23 +11,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ── TOKENS ── */
     :root {
-      --primary:      #1B3D6E;   /* overridden per activity */
-      --primary-h:    #2a5ba8;
-      --success:      #2a7d52;
-      --success-bg:   #d8f0e6;
-      --error:        #c0392b;
-      --error-bg:     #fde8e7;
-      --warn-bg:      #fff4e5;
-      --warn-text:    #9a4f00;
-      --bg:           #eef2f8;
-      --card:         #ffffff;
-      --text:         #1a2333;
-      --muted:        #6b7a8d;
-      --border:       #cdd6e8;
-      --radius:       14px;
-      --radius-sm:    9px;
+      --primary:    #1B3D6E;
+      --primary-h:  #2a5ba8;
+      --success:    #2a7d52;
+      --success-bg: #d8f0e6;
+      --error:      #c0392b;
+      --error-bg:   #fde8e7;
+      --warn-amber: #9a6000;
+      --warn-amber-bg: #fff3cd;
+      --warn-bg:    #fff4e5;
+      --warn-text:  #9a4f00;
+      --bg:         #eef2f8;
+      --card:       #ffffff;
+      --text:       #1a2333;
+      --muted:      #6b7a8d;
+      --border:     #cdd6e8;
+      --radius:     14px;
+      --radius-sm:  9px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +44,6 @@
       padding: 1.25rem 1rem 2rem;
     }
 
-    /* ── LANG TOGGLE ── */
     .lang-bar { position: fixed; top: 0.9rem; right: 0.9rem; z-index: 20; }
     .lang-btn {
       background: var(--card);
@@ -63,11 +63,9 @@
     }
     .lang-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    /* ── CARD ── */
     .card {
       background: var(--card);
       border-radius: var(--radius);
-      /* Activity colour stripe at top — the admin visual cue */
       border-top: 5px solid var(--primary);
       box-shadow: 0 6px 32px rgba(27,61,110,0.12), 0 1px 4px rgba(0,0,0,0.05);
       padding: 1.75rem 1.85rem 1.75rem;
@@ -75,7 +73,6 @@
       max-width: 400px;
     }
 
-    /* ── LOGO ── */
     .logo-wrap { text-align: center; margin-bottom: 1.25rem; }
     .logo-img  { max-height: 80px; max-width: 200px; object-fit: contain; }
     .logo-circle {
@@ -90,7 +87,6 @@
       font-weight: 800;
     }
 
-    /* ── HEADINGS ── */
     .heading {
       color: var(--primary);
       font-size: 1.45rem;
@@ -100,9 +96,7 @@
       margin-bottom: 1.5rem;
     }
 
-    /* ── FIELDS ── */
     .field { margin-bottom: 1rem; }
-
     .field-label {
       font-size: 0.82rem;
       font-weight: 700;
@@ -128,25 +122,20 @@
       outline: none;
       -webkit-appearance: none;
     }
-    input:focus    { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
-    input.is-valid { border-color: var(--success); }
-    input.is-invalid  { border-color: var(--error); }
-    input.is-warning  { border-color: #d4900a; }
+    input:focus      { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+    input.is-valid   { border-color: var(--success); }
+    input.is-invalid { border-color: var(--error); }
+    input.is-warning { border-color: #d4900a; }
 
-    /* Messages — hidden by default, shown only on error/ok */
-    .msg {
-      font-size: 0.77rem;
-      font-weight: 700;
-      margin-top: 0.28rem;
-      display: none;
-    }
-    .msg.show   { display: block; }
-    .msg.error  { color: var(--error); }
-    .msg.ok     { color: var(--success); }
-    .msg.warn   { color: #8a5c00; }
+    .msg { font-size: 0.77rem; font-weight: 700; margin-top: 0.28rem; display: none; }
+    .msg.show     { display: block; }
+    .msg.error    { color: var(--error); }
+    .msg.ok       { color: var(--success); }
+    .msg.warn     { color: var(--warn-amber); }
 
     .suggest-link { color: var(--primary); cursor: pointer; text-decoration: underline; font-weight: 800; }
 
+    /* Age badge — green (ok), amber (age mismatch warning), red unused */
     .age-badge {
       display: inline-block;
       margin-top: 0.35rem;
@@ -155,10 +144,9 @@
       font-size: 0.74rem;
       font-weight: 700;
     }
-    .age-badge.ok  { background: var(--success-bg); color: var(--success); }
-    .age-badge.bad { background: var(--error-bg);   color: var(--error); }
+    .age-badge.ok   { background: var(--success-bg);    color: var(--success); }
+    .age-badge.warn { background: var(--warn-amber-bg); color: var(--warn-amber); }
 
-    /* ── CONSENT ── */
     .consent-row {
       display: flex;
       gap: 0.6rem;
@@ -172,14 +160,8 @@
       accent-color: var(--primary);
       cursor: pointer;
     }
-    .consent-row label {
-      font-size: 0.77rem;
-      color: var(--muted);
-      line-height: 1.5;
-      cursor: pointer;
-    }
+    .consent-row label { font-size: 0.77rem; color: var(--muted); line-height: 1.5; cursor: pointer; }
 
-    /* ── SUBMIT ── */
     .submit-btn {
       width: 100%;
       padding: 0.85rem;
@@ -194,8 +176,8 @@
       transition: background 0.18s, transform 0.1s;
       box-shadow: 0 3px 12px rgba(0,0,0,0.18);
     }
-    .submit-btn:hover:not(:disabled)   { background: var(--primary-h); }
-    .submit-btn:active:not(:disabled)  { transform: scale(0.98); }
+    .submit-btn:hover:not(:disabled)  { background: var(--primary-h); }
+    .submit-btn:active:not(:disabled) { transform: scale(0.98); }
     .submit-btn:disabled { background: #a8b8cf; box-shadow: none; cursor: not-allowed; }
 
     .net-error {
@@ -211,10 +193,8 @@
     }
     .net-error.show { display: block; }
 
-    /* ── SUCCESS ── */
     .success-screen { display: none; text-align: center; padding: 0.5rem 0; }
     .success-screen.show { display: block; }
-
     .tick-circle {
       width: 72px; height: 72px;
       border-radius: 50%;
@@ -229,21 +209,9 @@
     .success-title { color: var(--success); font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
     .success-body  { color: var(--muted);   font-size: 0.88rem; line-height: 1.65; margin-bottom: 1.25rem; }
 
-    /* Countdown bar */
-    .countdown-wrap {
-      margin-bottom: 1.1rem;
-    }
-    .countdown-label {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
-    .countdown-bar-bg {
-      height: 4px;
-      background: #e0e8f0;
-      border-radius: 2px;
-      overflow: hidden;
-    }
+    .countdown-wrap  { margin-bottom: 1.1rem; }
+    .countdown-label { font-size: 0.74rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .countdown-bar-bg { height: 4px; background: #e0e8f0; border-radius: 2px; overflow: hidden; }
     .countdown-bar {
       height: 100%;
       background: var(--primary);
@@ -266,7 +234,6 @@
     }
     .reset-btn:hover { background: var(--primary); color: #fff; }
 
-    /* ── SPINNER ── */
     .spinner {
       display: inline-block;
       width: 16px; height: 16px;
@@ -295,7 +262,6 @@
 </div>
 
 <div class="card">
-
   <!--
     LOGO: swap the logo-circle for your real logo:
     <img src="ngf-logo.png" alt="Nynäshamns GF" class="logo-img">
@@ -304,11 +270,9 @@
     <div class="logo-circle">NGF</div>
   </div>
 
-  <!-- FORM -->
   <div id="formScreen">
     <h1 class="heading" data-i18n="title">Välkommen till Nynäshamns GF!</h1>
 
-    <!-- Personnummer -->
     <div class="field">
       <div class="field-label"><span data-i18n="ssnLabel">Personnummer</span></div>
       <input
@@ -321,11 +285,10 @@
         onblur="validateSsn(true)"
       >
       <p class="msg error" id="ssnError" role="alert"></p>
-      <p class="msg ok"    id="ssnOk"></p>
+      <p class="msg"       id="ssnOk"></p>
       <div id="ageBadge"></div>
     </div>
 
-    <!-- Email -->
     <div class="field">
       <div class="field-label">
         <span data-i18n="emailLabel">E-post</span>
@@ -343,7 +306,6 @@
       <p class="msg warn"  id="emailWarn"  role="alert"></p>
     </div>
 
-    <!-- Consent -->
     <div class="consent-row">
       <input type="checkbox" id="consentBox" onchange="refreshSubmitBtn()">
       <label for="consentBox" data-i18n="consent">
@@ -360,20 +322,16 @@
     </p>
   </div>
 
-  <!-- SUCCESS -->
   <div class="success-screen" id="successScreen" aria-live="polite">
     <div class="tick-circle" aria-hidden="true">✓</div>
     <h2 class="success-title" data-i18n="successTitle">Du är registrerad!</h2>
     <p  class="success-body"  id="successBody"></p>
     <div class="countdown-wrap">
       <p class="countdown-label" id="countdownLabel"></p>
-      <div class="countdown-bar-bg">
-        <div class="countdown-bar" id="countdownBar"></div>
-      </div>
+      <div class="countdown-bar-bg"><div class="countdown-bar" id="countdownBar"></div></div>
     </div>
     <button class="reset-btn" onclick="doReset()" data-i18n="resetBtn">Ny registrering</button>
   </div>
-
 </div>
 
 <script>
@@ -381,30 +339,23 @@
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytTwPCs0EDjyGCgVIj-KXBKNdtOQULDAUam9qMJvUe8Ps90ARVRjjuT0O3soXqIe2Syg/exec';
   const SECRET_TOKEN    = 'f9e17666df076750266996412c723393';
 
-  /* ── ACTIVITIES ─────────────────────────────────────────────────────────── *
-   * Accessed via URL param ?a=gympa (etc.)
-   * Colour changes the card top-border + logo + button — visible to admins,
-   * invisible as a label to participants.
-   * Spreadsheet column records the key so data is filterable.
-   * ────────────────────────────────────────────────────────────────────────── */
+  /* ── ACTIVITIES ──────────────────────────────────────────────────────────── */
   const ACTIVITIES = {
-    gympa:   { primary: '#9b2335', hover: '#7a1a28' }, // crimson
-    parkour: { primary: '#b86010', hover: '#8f4a0a' }, // burnt orange
-    trupp:   { primary: '#1a6b4a', hover: '#145438' }, // forest green
-    senior:  { primary: '#5a3580', hover: '#472966' }, // purple
-    para:    { primary: '#0a6880', hover: '#085468' }, // ocean teal
+    gympa:   { primary: '#9b2335', hover: '#7a1a28' },
+    parkour: { primary: '#b86010', hover: '#8f4a0a' },
+    trupp:   { primary: '#1a6b4a', hover: '#145438' },
+    senior:  { primary: '#5a3580', hover: '#472966' },
+    para:    { primary: '#0a6880', hover: '#085468' },
   };
 
   const activityKey = (new URLSearchParams(location.search).get('a') || '').toLowerCase();
   const activity    = ACTIVITIES[activityKey] || null;
+  const isSenior    = activityKey === 'senior';
 
-  /* Apply colour theme immediately (before fonts load) */
   if (activity) {
-    const r = document.documentElement.style;
-    r.setProperty('--primary',   activity.primary);
-    r.setProperty('--primary-h', activity.hover);
+    document.documentElement.style.setProperty('--primary',   activity.primary);
+    document.documentElement.style.setProperty('--primary-h', activity.hover);
   }
-
 
   /* ── DISPOSABLE EMAIL DOMAINS ────────────────────────────────────────────── */
   const DISPOSABLE = new Set([
@@ -416,7 +367,6 @@
     'mailnesia.com','tempr.email','tempm.com','throwaway.email','getnada.com',
   ]);
 
-  /* Common domain typos → correction */
   const TYPOS = {
     'gmai.com':'gmail.com','gmial.com':'gmail.com','gmali.com':'gmail.com',
     'gnail.com':'gmail.com','gamil.com':'gmail.com','gmail.co':'gmail.com',
@@ -430,7 +380,6 @@
     'iclod.com':'icloud.com','icloud.co':'icloud.com','icoud.com':'icloud.com',
     'live.co':'live.com','msn.co':'msn.com',
   };
-
 
   /* ── TRANSLATIONS ────────────────────────────────────────────────────────── */
   const T = {
@@ -452,10 +401,11 @@
       errFormat:    'Ogiltigt format. Använd YYYYMMDD-XXXX.',
       errDate:      'Datumet i personnumret är ogiltigt.',
       errLuhn:      'Personnumret är ogiltigt – kontrollsiffran stämmer inte.',
-      errAdult:     (a) => `${a} år – deltagaren måste vara under 18 år.`,
       ssnOk:        '✓ Personnummer godkänt',
       ageBadgeOk:   (a) => `${a} år ✓`,
-      ageBadgeBad:  (a) => `${a} år – måste vara under 18`,
+      // Age warnings — soft, not blocking
+      warnChild:    (a) => `${a} år – ser inte ut som ett barnnummer`,
+      warnSenior:   (a) => `${a} år – förväntad ålder är 55+`,
       errEmail:     'Ogiltig e-postadress.',
       errDisposable:'Engångsadresser accepteras inte.',
       warnTypo:     (bad, good) => `Menade du <span class="suggest-link" onclick="fixEmail('${good}')">${good}</span>?`,
@@ -479,10 +429,11 @@
       errFormat:    'Invalid format. Please use YYYYMMDD-XXXX.',
       errDate:      'The date in the identity number is not valid.',
       errLuhn:      'Invalid identity number — check digit does not match.',
-      errAdult:     (a) => `${a} years old — participant must be under 18.`,
       ssnOk:        '✓ Identity number accepted',
       ageBadgeOk:   (a) => `Age: ${a} ✓`,
-      ageBadgeBad:  (a) => `Age: ${a} — must be under 18`,
+      // Age warnings — soft, not blocking
+      warnChild:    (a) => `Age ${a} — this doesn't appear to be a child's identity number`,
+      warnSenior:   (a) => `Age ${a} — expected age is 55+`,
       errEmail:     'Invalid email address.',
       errDisposable:'Disposable email addresses are not accepted.',
       warnTypo:     (bad, good) => `Did you mean <span class="suggest-link" onclick="fixEmail('${good}')">${good}</span>?`,
@@ -490,14 +441,12 @@
     }
   };
 
-
   /* ── STATE ───────────────────────────────────────────────────────────────── */
   let lang     = 'sv';
   let ssnValid = false;
   let ssnAge   = null;
   let emailOk  = true;
   let cdTimer  = null;
-
 
   /* ── LANGUAGE ────────────────────────────────────────────────────────────── */
   function toggleLang() {
@@ -519,7 +468,6 @@
     document.getElementById('langLabel').textContent = s.langLabel;
   }
 
-
   /* ── PERSONNUMMER ────────────────────────────────────────────────────────── */
   function parsePnr(raw) {
     const s = raw.replace(/\s/g,'');
@@ -539,112 +487,141 @@
   }
 
   function checkPnr(raw) {
-    const s=T[lang];
-    if(!raw||!raw.trim()) return {ok:false,msg:s.errRequired};
-    const p=parsePnr(raw);
-    if(!p) return {ok:false,msg:s.errFormat};
-    const d=new Date(p.fullYear,p.month-1,p.day);
-    if(d.getFullYear()!==p.fullYear||d.getMonth()!==p.month-1||d.getDate()!==p.day) return {ok:false,msg:s.errDate};
-    const yy=String(p.fullYear).slice(-2).padStart(2,'0'), mm=String(p.month).padStart(2,'0'), dd=String(p.day).padStart(2,'0');
-    if(!luhn(yy+mm+dd+p.suffix)) return {ok:false,msg:s.errLuhn};
-    const today=new Date(); let age=today.getFullYear()-p.fullYear;
-    if(today.getMonth()+1<p.month||(today.getMonth()+1===p.month&&today.getDate()<p.day)) age--;
-    if(age>=18) return {ok:false,msg:s.errAdult(age),age,ageError:true};
-    return {ok:true,age};
+    const s = T[lang];
+    if (!raw||!raw.trim()) return { ok:false, msg:s.errRequired };
+    const p = parsePnr(raw);
+    if (!p) return { ok:false, msg:s.errFormat };
+    const d = new Date(p.fullYear, p.month-1, p.day);
+    if (d.getFullYear()!==p.fullYear||d.getMonth()!==p.month-1||d.getDate()!==p.day)
+      return { ok:false, msg:s.errDate };
+    const yy=String(p.fullYear).slice(-2).padStart(2,'0'),
+          mm=String(p.month).padStart(2,'0'),
+          dd=String(p.day).padStart(2,'0');
+    if (!luhn(yy+mm+dd+p.suffix)) return { ok:false, msg:s.errLuhn };
+
+    const today = new Date();
+    let age = today.getFullYear() - p.fullYear;
+    if (today.getMonth()+1 < p.month || (today.getMonth()+1===p.month && today.getDate()<p.day)) age--;
+
+    // Age warning logic — soft, never blocks submission
+    // Senior session: warn if under 55
+    // All other sessions: warn if 18 or over
+    let ageWarn = null;
+    if (isSenior && age < 55)  ageWarn = s.warnSenior(age);
+    if (!isSenior && age >= 18) ageWarn = s.warnChild(age);
+
+    return { ok:true, age, ageWarn };
   }
 
   function onSsnInput(el) {
-    let v=el.value.replace(/[^\d-]/g,'');
-    const digits=v.replace(/-/g,'');
-    if(digits.length>=9&&!v.includes('-')) v=digits.slice(0,8)+'-'+digits.slice(8);
-    if(v.replace(/-/g,'').length>12) v=v.slice(0,-1);
-    el.value=v;
-    el.classList.remove('is-valid','is-invalid');
-    hide('ssnError'); hide('ssnOk');
-    document.getElementById('ageBadge').innerHTML='';
+    let v = el.value.replace(/[^\d-]/g,'');
+    const digits = v.replace(/-/g,'');
+    if (digits.length>=9 && !v.includes('-')) v = digits.slice(0,8)+'-'+digits.slice(8);
+    if (v.replace(/-/g,'').length>12) v = v.slice(0,-1);
+    el.value = v;
+    el.classList.remove('is-valid','is-invalid','is-warning');
+    hide('ssnError'); hideMsg('ssnOk');
+    document.getElementById('ageBadge').innerHTML = '';
     ssnValid=false; ssnAge=null;
     refreshSubmitBtn();
   }
 
   function validateSsn(show) {
-    const el=document.getElementById('ssnInput'), res=checkPnr(el.value), s=T[lang];
-    el.classList.remove('is-valid','is-invalid');
-    if(!res.ok) {
-      if(show){ el.classList.add('is-invalid'); showMsg('ssnError',res.msg,'error'); hide('ssnOk');
-        document.getElementById('ageBadge').innerHTML=(res.ageError&&res.age!=null)?`<span class="age-badge bad">${s.ageBadgeBad(res.age)}</span>`:''; }
+    const el  = document.getElementById('ssnInput');
+    const res = checkPnr(el.value);
+    const s   = T[lang];
+
+    el.classList.remove('is-valid','is-invalid','is-warning');
+    hide('ssnError'); hideMsg('ssnOk');
+    document.getElementById('ageBadge').innerHTML = '';
+
+    if (!res.ok) {
+      if (show) { el.classList.add('is-invalid'); showMsg('ssnError', res.msg, 'error'); }
       ssnValid=false; ssnAge=null;
     } else {
-      el.classList.add('is-valid'); hide('ssnError'); showMsg('ssnOk',s.ssnOk,'ok');
-      document.getElementById('ageBadge').innerHTML=`<span class="age-badge ok">${s.ageBadgeOk(res.age)}</span>`;
+      if (res.ageWarn) {
+        // Valid SSN, but age doesn't match expected audience — amber warning
+        el.classList.add('is-warning');
+        showMsg('ssnOk', res.ageWarn, 'warn');
+        document.getElementById('ageBadge').innerHTML =
+          `<span class="age-badge warn">${res.ageWarn}</span>`;
+      } else {
+        // Valid SSN, age is as expected — green
+        el.classList.add('is-valid');
+        showMsg('ssnOk', s.ssnOk, 'ok');
+        document.getElementById('ageBadge').innerHTML =
+          `<span class="age-badge ok">${s.ageBadgeOk(res.age)}</span>`;
+      }
       ssnValid=true; ssnAge=res.age;
     }
     refreshSubmitBtn();
   }
 
-
   /* ── EMAIL ───────────────────────────────────────────────────────────────── */
   function checkEmail(raw) {
-    const val=raw.trim();
-    if(!val) return {status:'empty'};
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) return {status:'invalid'};
-    const domain=val.split('@')[1].toLowerCase();
-    if(DISPOSABLE.has(domain)) return {status:'disposable'};
-    if(TYPOS[domain]&&TYPOS[domain]!==domain) return {status:'typo',suggestion:TYPOS[domain]};
-    return {status:'ok'};
+    const val = raw.trim();
+    if (!val) return { status:'empty' };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) return { status:'invalid' };
+    const domain = val.split('@')[1].toLowerCase();
+    if (DISPOSABLE.has(domain)) return { status:'disposable' };
+    if (TYPOS[domain] && TYPOS[domain]!==domain) return { status:'typo', suggestion:TYPOS[domain] };
+    return { status:'ok' };
   }
 
   function onEmailInput(el) {
     el.classList.remove('is-valid','is-invalid','is-warning');
-    hide('emailError'); hide('emailOk'); hide('emailWarn');
+    hide('emailError'); hideMsg('emailOk'); hideMsg('emailWarn');
     emailOk=true; refreshSubmitBtn();
   }
 
   function validateEmail(show) {
-    const el=document.getElementById('emailInput'), res=checkEmail(el.value), s=T[lang];
+    const el  = document.getElementById('emailInput');
+    const res = checkEmail(el.value);
+    const s   = T[lang];
     el.classList.remove('is-valid','is-invalid','is-warning');
-    hide('emailError'); hide('emailOk'); hide('emailWarn');
+    hide('emailError'); hideMsg('emailOk'); hideMsg('emailWarn');
     switch(res.status) {
-      case 'empty':     emailOk=true; break;
-      case 'invalid':   if(show){el.classList.add('is-invalid');showMsg('emailError',s.errEmail,'error');} emailOk=false; break;
-      case 'disposable':if(show){el.classList.add('is-invalid');showMsg('emailError',s.errDisposable,'error');} emailOk=false; break;
-      case 'typo':      if(show){el.classList.add('is-warning');showHtml('emailWarn',s.warnTypo(el.value.trim().split('@')[1],res.suggestion),'warn');} emailOk=true; break;
-      case 'ok':        el.classList.add('is-valid'); if(show)showMsg('emailOk',s.emailOk,'ok'); emailOk=true; break;
+      case 'empty':      emailOk=true; break;
+      case 'invalid':    if(show){el.classList.add('is-invalid');showMsg('emailError',s.errEmail,'error');} emailOk=false; break;
+      case 'disposable': if(show){el.classList.add('is-invalid');showMsg('emailError',s.errDisposable,'error');} emailOk=false; break;
+      case 'typo':       if(show){el.classList.add('is-warning');showHtml('emailWarn',s.warnTypo(el.value.trim().split('@')[1],res.suggestion),'warn');} emailOk=true; break;
+      case 'ok':         el.classList.add('is-valid'); if(show)showMsg('emailOk',s.emailOk,'ok'); emailOk=true; break;
     }
     refreshSubmitBtn();
   }
 
   function fixEmail(domain) {
-    const el=document.getElementById('emailInput');
-    el.value=el.value.trim().split('@')[0]+'@'+domain;
+    const el = document.getElementById('emailInput');
+    el.value = el.value.trim().split('@')[0]+'@'+domain;
     validateEmail(true);
   }
 
-
   /* ── SUBMIT ──────────────────────────────────────────────────────────────── */
   function refreshSubmitBtn() {
-    document.getElementById('submitBtn').disabled=!(ssnValid&&emailOk&&document.getElementById('consentBox').checked);
+    document.getElementById('submitBtn').disabled =
+      !(ssnValid && emailOk && document.getElementById('consentBox').checked);
   }
 
   async function submitForm() {
     validateSsn(true); validateEmail(true);
-    if(!ssnValid||!emailOk) return;
+    if (!ssnValid||!emailOk) return;
     const btn=document.getElementById('submitBtn'), netEl=document.getElementById('netError'), s=T[lang];
     btn.disabled=true;
     btn.innerHTML=`<span class="spinner" aria-hidden="true"></span>${s.sending}`;
     netEl.classList.remove('show');
 
-    const body=new URLSearchParams({
+    const body = new URLSearchParams({
       token:    SECRET_TOKEN,
       ssn:      document.getElementById('ssnInput').value.trim(),
       email:    document.getElementById('emailInput').value.trim(),
       age:      String(ssnAge??''),
-      activity: activityKey||'',   // hidden — recorded in spreadsheet
+      activity: activityKey||'',
       lang,
       ts:       new Date().toISOString()
     });
 
     try {
-      await fetch(APPS_SCRIPT_URL,{method:'POST',body});
+      await fetch(APPS_SCRIPT_URL, { method:'POST', body });
       showSuccess();
     } catch(_) {
       netEl.textContent=s.netError; netEl.classList.add('show');
@@ -652,7 +629,6 @@
       btn.disabled=false;
     }
   }
-
 
   /* ── SUCCESS + COUNTDOWN ─────────────────────────────────────────────────── */
   const COUNTDOWN_SECS = 10;
@@ -668,37 +644,26 @@
     let remaining = COUNTDOWN_SECS;
     const labelEl = document.getElementById('countdownLabel');
     const barEl   = document.getElementById('countdownBar');
-
     labelEl.textContent = T[lang].countdown(remaining);
     barEl.style.width   = '100%';
-
-    // Kick off the bar animation on next frame so the transition fires
-    requestAnimationFrame(() => {
-      barEl.style.width = '0%';
-    });
-
+    requestAnimationFrame(() => { barEl.style.width = '0%'; });
     cdTimer = setInterval(() => {
       remaining--;
       labelEl.textContent = T[lang].countdown(remaining);
-      if(remaining <= 0) {
-        clearInterval(cdTimer);
-        doReset();
-      }
+      if (remaining <= 0) { clearInterval(cdTimer); doReset(); }
     }, 1000);
   }
 
   function doReset() {
     clearInterval(cdTimer);
-    // Reload preserves the ?a= param, so activity colour stays
-    window.location.reload();
+    window.location.reload(); // preserves ?a= param
   }
 
-
-  /* ── HELPERS ─────────────────────────────────────────────────────────────── */
-  function showMsg(id,text,cls){ const el=document.getElementById(id); el.textContent=text; el.className=`msg ${cls} show`; }
-  function showHtml(id,html,cls){ const el=document.getElementById(id); el.innerHTML=html; el.className=`msg ${cls} show`; }
-  function hide(id){ const el=document.getElementById(id); el.className=el.className.replace(' show','').replace('show','').trim(); }
-
+  /* ── DOM HELPERS ─────────────────────────────────────────────────────────── */
+  function showMsg(id,text,cls)  { const el=document.getElementById(id); el.textContent=text; el.className=`msg ${cls} show`; }
+  function showHtml(id,html,cls) { const el=document.getElementById(id); el.innerHTML=html;   el.className=`msg ${cls} show`; }
+  function hide(id)     { document.getElementById(id).classList.remove('show'); }
+  function hideMsg(id)  { const el=document.getElementById(id); el.className=el.className.replace(/\bshow\b/,'').trim(); }
 
   /* ── INIT ────────────────────────────────────────────────────────────────── */
   applyLang();
