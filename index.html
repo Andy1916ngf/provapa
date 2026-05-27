@@ -542,7 +542,7 @@
       if (res.ageWarn) {
         // Valid SSN, but age doesn't match expected audience — amber warning
         el.classList.add('is-warning');
-        showMsg('ssnOk', res.ageWarn, 'warn');
+        //showMsg('ssnOk', res.ageWarn, 'warn'); - duplicate
         document.getElementById('ageBadge').innerHTML =
           `<span class="age-badge warn">${res.ageWarn}</span>`;
       } else {
