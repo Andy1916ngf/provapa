@@ -274,6 +274,18 @@
     <h1 class="heading" data-i18n="title">Välkommen till Nynäshamns GF!</h1>
 
     <div class="field">
+      <div class="field-label"><span data-i18n="nameLabel">Namn</span></div>
+      <input
+        type="text" id="nameInput"
+        placeholder="Förnamn Efternamn"
+        autocomplete="name"
+        oninput="onNameInput(this)"
+        onblur="validateName(true)"
+      >
+      <p class="msg error" id="nameError" role="alert"></p>
+    </div>
+
+    <div class="field">
       <div class="field-label"><span data-i18n="ssnLabel">Personnummer</span></div>
       <input
         type="text" id="ssnInput"
@@ -385,6 +397,7 @@
   const T = {
     sv: {
       title:        'Välkommen till Nynäshamns GF!',
+      nameLabel:    'Namn',
       ssnLabel:     'Personnummer',
       emailLabel:   'E-post',
       optional:     '(valfri)',
@@ -397,6 +410,7 @@
       netError:     'Något gick fel. Kontrollera anslutningen och försök igen.',
       countdown:    (n) => `Återgår till formuläret om ${n} sekunder`,
       langLabel:    'English', langFlag: '🇬🇧',
+      errNameRequired: 'Namn är obligatoriskt.',
       errRequired:  'Personnummer är obligatoriskt.',
       errFormat:    'Ogiltigt format. Använd YYYYMMDD-XXXX.',
       errDate:      'Datumet i personnumret är ogiltigt.',
@@ -413,6 +427,7 @@
     },
     en: {
       title:        'Welcome to Nynäshamns GF!',
+      nameLabel:    'Name',
       ssnLabel:     'Personal identity number',
       emailLabel:   'Email',
       optional:     '(optional)',
@@ -425,6 +440,7 @@
       netError:     'Something went wrong. Please check your connection and try again.',
       countdown:    (n) => `Returning to the form in ${n} seconds`,
       langLabel:    'Svenska', langFlag: '🇸🇪',
+      errNameRequired: 'Name is required.',
       errRequired:  'Personal identity number is required.',
       errFormat:    'Invalid format. Please use YYYYMMDD-XXXX.',
       errDate:      'The date in the identity number is not valid.',
@@ -443,6 +459,7 @@
 
   /* ── STATE ───────────────────────────────────────────────────────────────── */
   let lang     = 'sv';
+  let nameOk   = false;
   let ssnValid = false;
   let ssnAge   = null;
   let emailOk  = true;
@@ -452,6 +469,7 @@
   function toggleLang() {
     lang = lang === 'sv' ? 'en' : 'sv';
     applyLang();
+    if (document.getElementById('nameInput').value)  validateName(true);
     if (document.getElementById('ssnInput').value)   validateSsn(true);
     if (document.getElementById('emailInput').value) validateEmail(true);
   }
@@ -466,6 +484,30 @@
     document.getElementById('successBody').innerHTML = T[lang].successBody.replace(/\n/g,'<br>');
     document.getElementById('langFlag').textContent  = s.langFlag;
     document.getElementById('langLabel').textContent = s.langLabel;
+  }
+
+  /* ── NAME ────────────────────────────────────────────────────────────────── */
+  function onNameInput(el) {
+    el.classList.remove('is-valid','is-invalid');
+    hide('nameError');
+    nameOk = false;
+    refreshSubmitBtn();
+  }
+
+  function validateName(show) {
+    const el  = document.getElementById('nameInput');
+    const val = el.value.trim();
+    const s   = T[lang];
+    el.classList.remove('is-valid','is-invalid');
+    hide('nameError');
+    if (!val) {
+      if (show) { el.classList.add('is-invalid'); showMsg('nameError', s.errNameRequired, 'error'); }
+      nameOk = false;
+    } else {
+      el.classList.add('is-valid');
+      nameOk = true;
+    }
+    refreshSubmitBtn();
   }
 
   /* ── PERSONNUMMER ────────────────────────────────────────────────────────── */
@@ -599,12 +641,12 @@
   /* ── SUBMIT ──────────────────────────────────────────────────────────────── */
   function refreshSubmitBtn() {
     document.getElementById('submitBtn').disabled =
-      !(ssnValid && emailOk && document.getElementById('consentBox').checked);
+      !(nameOk && ssnValid && emailOk && document.getElementById('consentBox').checked);
   }
 
   async function submitForm() {
-    validateSsn(true); validateEmail(true);
-    if (!ssnValid||!emailOk) return;
+    validateName(true); validateSsn(true); validateEmail(true);
+    if (!nameOk||!ssnValid||!emailOk) return;
     const btn=document.getElementById('submitBtn'), netEl=document.getElementById('netError'), s=T[lang];
     btn.disabled=true;
     btn.innerHTML=`<span class="spinner" aria-hidden="true"></span>${s.sending}`;
@@ -612,6 +654,7 @@
 
     const body = new URLSearchParams({
       token:    SECRET_TOKEN,
+      name:     document.getElementById('nameInput').value.trim(),
       ssn:      document.getElementById('ssnInput').value.trim(),
       email:    document.getElementById('emailInput').value.trim(),
       age:      String(ssnAge??''),
