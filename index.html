@@ -510,14 +510,15 @@
     refreshSubmitBtn();
   }
 
-  /* ── PERSONNUMMER ────────────────────────────────────────────────────────── */
+/* ── PERSONNUMMER ────────────────────────────────────────────────────────── */
   function parsePnr(raw) {
-    const s = raw.replace(/\s/g,'');
+    const s = raw.replace(/\s/g,'').toUpperCase();
+    const tail = '(\\d{4}|0000|XXXX)';
     let fullYear, month, day, suffix;
-    if      (/^\d{8}-\d{4}$/.test(s)) { fullYear=+s.slice(0,4); month=+s.slice(4,6); day=+s.slice(6,8); suffix=s.slice(9); }
-    else if (/^\d{12}$/.test(s))       { fullYear=+s.slice(0,4); month=+s.slice(4,6); day=+s.slice(6,8); suffix=s.slice(8); }
-    else if (/^\d{6}-\d{4}$/.test(s)) { const yy=+s.slice(0,2),cy=new Date().getFullYear()%100; fullYear=yy<=cy?2000+yy:1900+yy; month=+s.slice(2,4); day=+s.slice(4,6); suffix=s.slice(7); }
-    else if (/^\d{10}$/.test(s))       { const yy=+s.slice(0,2),cy=new Date().getFullYear()%100; fullYear=yy<=cy?2000+yy:1900+yy; month=+s.slice(2,4); day=+s.slice(4,6); suffix=s.slice(6); }
+    if      (new RegExp(`^\\d{8}-${tail}$`).test(s)) { fullYear=+s.slice(0,4); month=+s.slice(4,6); day=+s.slice(6,8); suffix=s.slice(9); }
+    else if (new RegExp(`^\\d{8}${tail}$`).test(s))  { fullYear=+s.slice(0,4); month=+s.slice(4,6); day=+s.slice(6,8); suffix=s.slice(8); }
+    else if (new RegExp(`^\\d{6}-${tail}$`).test(s)) { const yy=+s.slice(0,2),cy=new Date().getFullYear()%100; fullYear=yy<=cy?2000+yy:1900+yy; month=+s.slice(2,4); day=+s.slice(4,6); suffix=s.slice(7); }
+    else if (new RegExp(`^\\d{6}${tail}$`).test(s))  { const yy=+s.slice(0,2),cy=new Date().getFullYear()%100; fullYear=yy<=cy?2000+yy:1900+yy; month=+s.slice(2,4); day=+s.slice(4,6); suffix=s.slice(6); }
     else return null;
     return { fullYear, month, day, suffix };
   }
@@ -536,10 +537,12 @@
     const d = new Date(p.fullYear, p.month-1, p.day);
     if (d.getFullYear()!==p.fullYear||d.getMonth()!==p.month-1||d.getDate()!==p.day)
       return { ok:false, msg:s.errDate };
+
+    const isPlaceholder = p.suffix === '0000' || p.suffix === 'XXXX';
     const yy=String(p.fullYear).slice(-2).padStart(2,'0'),
           mm=String(p.month).padStart(2,'0'),
           dd=String(p.day).padStart(2,'0');
-    if (!luhn(yy+mm+dd+p.suffix)) return { ok:false, msg:s.errLuhn };
+    if (!isPlaceholder && !luhn(yy+mm+dd+p.suffix)) return { ok:false, msg:s.errLuhn };
 
     const today = new Date();
     let age = today.getFullYear() - p.fullYear;
@@ -556,9 +559,9 @@
   }
 
   function onSsnInput(el) {
-    let v = el.value.replace(/[^\d-]/g,'');
-    const digits = v.replace(/-/g,'');
-    if (digits.length>=9 && !v.includes('-')) v = digits.slice(0,8)+'-'+digits.slice(8);
+    let v = el.value.replace(/[^\dXx-]/g,'').toUpperCase();
+    const chars = v.replace(/-/g,'');
+    if (chars.length>=9 && !v.includes('-')) v = chars.slice(0,8)+'-'+chars.slice(8);
     if (v.replace(/-/g,'').length>12) v = v.slice(0,-1);
     el.value = v;
     el.classList.remove('is-valid','is-invalid','is-warning');
@@ -567,7 +570,7 @@
     ssnValid=false; ssnAge=null;
     refreshSubmitBtn();
   }
-
+  
   function validateSsn(show) {
     const el  = document.getElementById('ssnInput');
     const res = checkPnr(el.value);
