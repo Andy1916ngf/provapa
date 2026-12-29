@@ -93,6 +93,15 @@
       font-weight: 800;
       text-align: center;
       line-height: 1.2;
+      margin-bottom: 0.55rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.5;
       margin-bottom: 1.5rem;
     }
 
@@ -135,7 +144,6 @@
 
     .suggest-link { color: var(--primary); cursor: pointer; text-decoration: underline; font-weight: 800; }
 
-    /* Age badge — green (ok), amber (age mismatch warning), red unused */
     .age-badge {
       display: inline-block;
       margin-top: 0.35rem;
@@ -264,7 +272,7 @@
 <div class="card">
   <!--
     LOGO: swap the logo-circle for your real logo:
-    <img src="ngf-logo.png" alt="Nynäshamns GF" class="logo-img">
+    <img src="./ngf-logo.png" alt="Nynäshamns GF" class="logo-img">
   -->
   <div class="logo-wrap">
     <div class="logo-circle">NGF</div>
@@ -272,6 +280,9 @@
 
   <div id="formScreen">
     <h1 class="heading" data-i18n="title">Välkommen till Nynäshamns GF!</h1>
+    <p class="subtitle" data-i18n="subtitle">
+      Här registrerar du dig på ett Prova-På-pass för att våra försäkringar ska gälla. Om du fyller i en e-postadress kan vi även skicka information om nya grupper som startar.
+    </p>
 
     <div class="field">
       <div class="field-label"><span data-i18n="nameLabel">Namn</span></div>
@@ -357,7 +368,7 @@
     parkour: { primary: '#b86010', hover: '#8f4a0a' },
     trupp:   { primary: '#1a6b4a', hover: '#145438' },
     senior:  { primary: '#5a3580', hover: '#472966' },
-    kvag: { primary: '#6B3F20', hover: '#523018' },
+    kvag:    { primary: '#6B3F20', hover: '#523018' },
     para:    { primary: '#0a6880', hover: '#085468' },
   };
 
@@ -398,6 +409,7 @@
   const T = {
     sv: {
       title:        'Välkommen till Nynäshamns GF!',
+      subtitle:     'Här registrerar du dig på ett Prova-På-pass för att våra försäkringar ska gälla. Om du fyller i en e-postadress kan vi även skicka information om nya grupper som startar.',
       nameLabel:    'Namn',
       ssnLabel:     'Personnummer',
       emailLabel:   'E-post',
@@ -418,7 +430,6 @@
       errLuhn:      'Personnumret är ogiltigt – kontrollsiffran stämmer inte.',
       ssnOk:        '✓ Personnummer godkänt',
       ageBadgeOk:   (a) => `${a} år ✓`,
-      // Age warnings — soft, not blocking
       warnChild:    (a) => `${a} år – ser inte ut som ett barns personnummer`,
       warnSenior:   (a) => `${a} år – förväntad ålder för Senior är 55+`,
       errEmail:     'Ogiltig e-postadress.',
@@ -428,6 +439,7 @@
     },
     en: {
       title:        'Welcome to Nynäshamns GF!',
+      subtitle:     'Register here for a trial session so our insurance covers you. If you enter an email address, we can also send information about new groups starting.',
       nameLabel:    'Name',
       ssnLabel:     'Personal identity number',
       emailLabel:   'Email',
@@ -448,7 +460,6 @@
       errLuhn:      'Invalid identity number — check digit does not match.',
       ssnOk:        '✓ Identity number accepted',
       ageBadgeOk:   (a) => `Age: ${a} ✓`,
-      // Age warnings — soft, not blocking
       warnChild:    (a) => `Age ${a} — this doesn't appear to be a child's identity number`,
       warnSenior:   (a) => `Age ${a} — expected age is 55+`,
       errEmail:     'Invalid email address.',
@@ -511,7 +522,7 @@
     refreshSubmitBtn();
   }
 
-/* ── PERSONNUMMER ────────────────────────────────────────────────────────── */
+  /* ── PERSONNUMMER ────────────────────────────────────────────────────────── */
   function parsePnr(raw) {
     const s = raw.replace(/\s/g,'').toUpperCase();
     const tail = '(\\d{4}|0000|XXXX)';
@@ -549,9 +560,6 @@
     let age = today.getFullYear() - p.fullYear;
     if (today.getMonth()+1 < p.month || (today.getMonth()+1===p.month && today.getDate()<p.day)) age--;
 
-    // Age warning logic — soft, never blocks submission
-    // Senior session: warn if under 55
-    // All other sessions: warn if 18 or over
     let ageWarn = null;
     if (isSenior && age < 55)  ageWarn = s.warnSenior(age);
     if (!isSenior && age >= 18) ageWarn = s.warnChild(age);
@@ -571,7 +579,7 @@
     ssnValid=false; ssnAge=null;
     refreshSubmitBtn();
   }
-  
+
   function validateSsn(show) {
     const el  = document.getElementById('ssnInput');
     const res = checkPnr(el.value);
@@ -586,13 +594,10 @@
       ssnValid=false; ssnAge=null;
     } else {
       if (res.ageWarn) {
-        // Valid SSN, but age doesn't match expected audience — amber warning
         el.classList.add('is-warning');
-        //showMsg('ssnOk', res.ageWarn, 'warn'); - duplicate
         document.getElementById('ageBadge').innerHTML =
           `<span class="age-badge warn">${res.ageWarn}</span>`;
       } else {
-        // Valid SSN, age is as expected — green
         el.classList.add('is-valid');
         showMsg('ssnOk', s.ssnOk, 'ok');
         document.getElementById('ageBadge').innerHTML =
@@ -703,7 +708,7 @@
 
   function doReset() {
     clearInterval(cdTimer);
-    window.location.reload(); // preserves ?a= param
+    window.location.reload();
   }
 
   /* ── DOM HELPERS ─────────────────────────────────────────────────────────── */
